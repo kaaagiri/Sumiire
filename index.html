@@ -54,6 +54,17 @@
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
+  svg.ui-icon {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
   .bg-layer {
     position: fixed;
     inset: 0;
@@ -167,6 +178,7 @@
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     backdrop-filter: blur(14px);
     transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
@@ -551,18 +563,7 @@
     height: 34px;
     padding: 0;
     border-radius: 50%;
-    justify-content: center;
     flex-shrink: 0;
-  }
-
-  .collapse-arrow-btn svg {
-    width: 16px;
-    height: 16px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
 
   .fs-body {
@@ -726,12 +727,11 @@
   }
 
   .ctrl-circle {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     padding: 0;
     border-radius: 50%;
-    justify-content: center;
-    font-size: 0.95rem;
+    color: var(--text-main);
   }
 
   .ctrl-circle.active {
@@ -740,13 +740,21 @@
     color: var(--text-main);
   }
 
+  .ctrl-circle.fav-active svg {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+
   .play-big {
-    width: 56px;
-    height: 56px;
+    width: 58px;
+    height: 58px;
     padding: 0;
     border-radius: 50%;
-    justify-content: center;
-    font-size: 1.2rem;
+  }
+
+  .play-big svg.ui-icon {
+    width: 22px;
+    height: 22px;
   }
 
   .fs-secondary-row {
@@ -769,7 +777,6 @@
     border-color: var(--accent);
   }
 
-  /* Цветовой круг для выбора оттенка + ползунок затемнения */
   .color-wheel-wrap {
     display: flex;
     align-items: center;
@@ -946,7 +953,12 @@
       <div class="topbar-actions">
         <button type="button" class="primary" id="btnAddFiles">+ Добавить треки</button>
         <button type="button" id="btnNewPlaylist">+ Плейлист</button>
-        <button type="button" class="icon-btn" id="btnSettings" title="Настройки">⚙</button>
+        <button type="button" class="icon-btn" id="btnSettings" title="Настройки" aria-label="Настройки">
+          <svg class="ui-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
       </div>
       <div class="kaomoji-chip" id="kaomojiDisplay" title="Нажмите, чтобы сменить каомодзи">(ﾉ´ з `)ノ♪</div>
     </div>
@@ -975,10 +987,10 @@
 </div>
 
 <div id="trackMenu" class="track-menu">
-  <button type="button" class="menu-item" id="menuToggleFav">♡ В избранное</button>
-  <button type="button" class="menu-item" id="menuOpenLyrics">📄 Открыть текст</button>
-  <button type="button" class="menu-item" id="menuEditMeta">✎ Редактировать инфо / текст</button>
-  <button type="button" class="menu-item" id="menuDeleteTrack" style="color:#ff6b7b;">🗑 Удалить трек</button>
+  <button type="button" class="menu-item" id="menuToggleFav">В избранное</button>
+  <button type="button" class="menu-item" id="menuOpenLyrics">Открыть текст</button>
+  <button type="button" class="menu-item" id="menuEditMeta">Редактировать инфо / текст</button>
+  <button type="button" class="menu-item" id="menuDeleteTrack" style="color:#ff6b7b;">Удалить трек</button>
   <div class="menu-sep"></div>
   <div class="menu-section-title">Плейлисты</div>
   <div id="menuPlaylistsList"></div>
@@ -997,9 +1009,23 @@
       </div>
     </div>
     <div class="mini-controls">
-      <button type="button" class="icon-btn" id="miniPrev" title="Предыдущий">⏮</button>
-      <button type="button" class="icon-btn primary" id="miniPlay" title="Воспроизвести / Пауза">▶</button>
-      <button type="button" class="icon-btn" id="miniNext" title="Следующий">⏭</button>
+      <button type="button" class="icon-btn" id="miniPrev" title="Предыдущий" aria-label="Предыдущий">
+        <svg class="ui-icon" viewBox="0 0 24 24">
+          <polygon points="19 20 9 12 19 4 19 20"></polygon>
+          <line x1="5" y1="19" x2="5" y2="5"></line>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn primary" id="miniPlay" title="Воспроизвести / Пауза" aria-label="Воспроизвести / Пауза">
+        <svg class="ui-icon" id="miniPlayIcon" viewBox="0 0 24 24">
+          <polygon points="6 4 20 12 6 20 6 4"></polygon>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="miniNext" title="Следующий" aria-label="Следующий">
+        <svg class="ui-icon" viewBox="0 0 24 24">
+          <polygon points="5 4 15 12 5 20 5 4"></polygon>
+          <line x1="19" y1="5" x2="19" y2="19"></line>
+        </svg>
+      </button>
     </div>
   </div>
 </div>
@@ -1008,14 +1034,22 @@
   <div class="fs-bg" id="fsBg"></div>
   <div class="fs-header">
     <button type="button" class="collapse-arrow-btn" id="closeFullscreen" title="Свернуть" aria-label="Свернуть">
-      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
     </button>
     <div class="shape-switcher" id="shapeSwitcher">
       <button type="button" class="shape-btn active" data-shape="vinyl">Пластинка</button>
       <button type="button" class="shape-btn" data-shape="rounded">Квадрат</button>
       <button type="button" class="shape-btn" data-shape="full">Карточка</button>
     </div>
-    <button type="button" id="fsLyricsBtn">📄 Текст</button>
+    <button type="button" id="fsLyricsBtn">
+      <svg class="ui-icon" viewBox="0 0 24 24" style="width:15px;height:15px;">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="8" y1="13" x2="16" y2="13"></line>
+        <line x1="8" y1="17" x2="13" y2="17"></line>
+      </svg>
+      <span>Текст</span>
+    </button>
   </div>
 
   <div class="fs-body">
@@ -1043,12 +1077,50 @@
     </div>
 
     <div class="fs-main-controls">
-      <button type="button" class="ctrl-circle" id="fsShuffle" title="Перемешать">🔀</button>
-      <button type="button" class="ctrl-circle" id="fsPrev" title="Назад">⏮</button>
-      <button type="button" class="play-big primary" id="fsPlay" title="Пауза / Старт">▶</button>
-      <button type="button" class="ctrl-circle" id="fsNext" title="Вперёд">⏭</button>
-      <button type="button" class="ctrl-circle" id="fsRepeat" title="Повтор">🔁</button>
-      <button type="button" class="ctrl-circle" id="fsFavIconBtn" title="Избранное" aria-label="Избранное">♡</button>
+      <button type="button" class="ctrl-circle" id="fsShuffle" title="Перемешать" aria-label="Перемешать">
+        <svg class="ui-icon" viewBox="0 0 24 24">
+          <polyline points="16 3 21 3 21 8"></polyline>
+          <line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline>
+          <line x1="15" y1="15" x2="21" y2="21"></line>
+          <line x1="4" y1="4" x2="9" y2="9"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="ctrl-circle" id="fsPrev" title="Назад" aria-label="Назад">
+        <svg class="ui-icon" viewBox="0 0 24 24">
+          <polygon points="19 20 9 12 19 4 19 20"></polygon>
+          <line x1="5" y1="19" x2="5" y2="5"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="play-big primary" id="fsPlay" title="Пауза / Старт" aria-label="Пауза / Старт">
+        <svg class="ui-icon" id="fsPlayIcon" viewBox="0 0 24 24">
+          <polygon points="6 4 20 12 6 20 6 4"></polygon>
+        </svg>
+      </button>
+
+      <button type="button" class="ctrl-circle" id="fsNext" title="Вперёд" aria-label="Вперёд">
+        <svg class="ui-icon" viewBox="0 0 24 24">
+          <polygon points="5 4 15 12 5 20 5 4"></polygon>
+          <line x1="19" y1="5" x2="19" y2="19"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="ctrl-circle" id="fsRepeat" title="Повтор" aria-label="Повтор">
+        <svg class="ui-icon" id="fsRepeatIcon" viewBox="0 0 24 24">
+          <polyline points="17 1 21 5 17 9"></polyline>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+          <polyline points="7 23 3 19 7 15"></polyline>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="ctrl-circle" id="fsFavIconBtn" title="Избранное" aria-label="Избранное">
+        <svg class="ui-icon" viewBox="0 0 24 24">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      </button>
     </div>
 
     <div class="fs-secondary-row">
@@ -1056,30 +1128,40 @@
       <button type="button" class="speed-pill" data-speed="1.25">1.25x</button>
       <button type="button" class="speed-pill" data-speed="1.5">1.5x</button>
       <button type="button" class="speed-pill" data-speed="2">2x</button>
-      <button type="button" id="fsEditBtn">✎ Редактировать</button>
+      <button type="button" id="fsEditBtn">
+        <svg class="ui-icon" viewBox="0 0 24 24" style="width:15px;height:15px;">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
+        <span>Редактировать</span>
+      </button>
     </div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="lyricsModal">
+<div class="modal-backdrop" id="lyricsModal" data-modal="lyrics">
   <div class="modal-card">
     <div class="modal-header">
       <h2 id="lyricsModalTitle">Текст песни</h2>
-      <button type="button" class="icon-btn" data-close="lyricsModal">✕</button>
+      <button type="button" class="icon-btn" data-close="lyricsModal" aria-label="Закрыть">
+        <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
     <div class="lyrics-view" id="lyricsModalBody">Текст не добавлен.</div>
     <div class="modal-footer">
-      <button type="button" id="lyricsEditSwitchBtn">✎ Редактировать</button>
+      <button type="button" id="lyricsEditSwitchBtn">Редактировать</button>
       <button type="button" class="primary" data-close="lyricsModal">Закрыть</button>
     </div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="editModal">
+<div class="modal-backdrop" id="editModal" data-modal="edit">
   <div class="modal-card">
     <div class="modal-header">
       <h2>Редактирование трека</h2>
-      <button type="button" class="icon-btn" data-close="editModal">✕</button>
+      <button type="button" class="icon-btn" data-close="editModal" aria-label="Закрыть">
+        <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
     <div class="field-group">
       <label for="editTitle">Название</label>
@@ -1105,11 +1187,13 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="playlistModal">
+<div class="modal-backdrop" id="playlistModal" data-modal="playlist">
   <div class="modal-card">
     <div class="modal-header">
       <h2>Новый плейлист</h2>
-      <button type="button" class="icon-btn" data-close="playlistModal">✕</button>
+      <button type="button" class="icon-btn" data-close="playlistModal" aria-label="Закрыть">
+        <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
     <div class="field-group">
       <label for="playlistNameInput">Название подборки</label>
@@ -1122,11 +1206,13 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="settingsModal">
+<div class="modal-backdrop" id="settingsModal" data-modal="settings">
   <div class="modal-card">
     <div class="modal-header">
       <h2>Настройки Sumire</h2>
-      <button type="button" class="icon-btn" data-close="settingsModal">✕</button>
+      <button type="button" class="icon-btn" data-close="settingsModal" aria-label="Закрыть">
+        <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
     <div class="field-group">
       <label for="themeSelect">Тема оформления</label>
@@ -1146,8 +1232,8 @@
             <span id="accentHexLabel">#6c87a8</span>
           </div>
           <div>
-            <label for="accentShadeSlider" style="margin-bottom:4px;">Яркость / затемнение оттенка (<span id="shadeValueLabel">55%</span>)</label>
-            <input type="range" id="accentShadeSlider" min="18" max="85" value="55" style="width: 100%; accent-color: var(--accent);">
+            <label for="accentShadeSlider" style="margin-bottom:4px;">Яркость / затемнение оттенка (<span id="shadeValueLabel">54%</span>)</label>
+            <input type="range" id="accentShadeSlider" min="18" max="85" value="54" style="width: 100%; accent-color: var(--accent);">
           </div>
         </div>
       </div>
@@ -1204,6 +1290,11 @@
     '(๑˃̵ᴗ˂̵)و ♪'
   ];
 
+  const PLAY_SVG = '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+  const PAUSE_SVG = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+  const REPEAT_ALL_SVG = '<polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>';
+  const REPEAT_ONE_SVG = '<polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path><text x="12" y="14.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" stroke="none">1</text>';
+
   const state = {
     tracks: [],
     playlists: [],
@@ -1230,7 +1321,8 @@
     editingTrackId: null,
     lyricsTrackId: null,
     countedCurrentTrack: false,
-    currentObjectUrl: null
+    currentObjectUrl: null,
+    ignorePopstateOnce: false
   };
 
   const audioEl = document.getElementById('audioEl');
@@ -1265,6 +1357,55 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function pushNavState(viewName) {
+    try {
+      history.pushState({ sumireView: viewName }, '', window.location.href);
+    } catch (_) {}
+  }
+
+  function popNavIfNeeded() {
+    if (history.state && history.state.sumireView) {
+      state.ignorePopstateOnce = true;
+      history.back();
+    }
+  }
+
+  function isFullscreenOpen() {
+    return document.getElementById('fullscreenPlayer').classList.contains('open');
+  }
+
+  function getOpenModalEl() {
+    return document.querySelector('.modal-backdrop.open');
+  }
+
+  function openFullscreenView() {
+    const fs = document.getElementById('fullscreenPlayer');
+    if (!fs.classList.contains('open')) {
+      fs.classList.add('open');
+      pushNavState('fullscreen');
+    }
+  }
+
+  function closeFullscreenView(fromPopstate = false) {
+    const fs = document.getElementById('fullscreenPlayer');
+    if (!fs.classList.contains('open')) return;
+    fs.classList.remove('open');
+    if (!fromPopstate) popNavIfNeeded();
+  }
+
+  function openModalView(modalId, viewTag) {
+    const el = document.getElementById(modalId);
+    if (!el || el.classList.contains('open')) return;
+    el.classList.add('open');
+    pushNavState(viewTag || modalId);
+  }
+
+  function closeModalView(modalEl, fromPopstate = false) {
+    if (!modalEl || !modalEl.classList.contains('open')) return;
+    modalEl.classList.remove('open');
+    if (!fromPopstate) popNavIfNeeded();
   }
 
   function setRandomKaomoji() {
@@ -1605,8 +1746,8 @@
     const container = document.getElementById('filterChips');
     const baseChips = [
       { id: 'all', label: 'Все треки' },
-      { id: 'fav', label: '♡ Избранное' },
-      { id: 'lyrics', label: '📄 С текстом' }
+      { id: 'fav', label: 'Избранное' },
+      { id: 'lyrics', label: 'С текстом' }
     ];
     const plChips = state.playlists.map(pl => ({
       id: `pl:${pl.id}`,
@@ -1659,7 +1800,7 @@
           </div>
           <div class="track-right">
             <span class="track-dur">${formatTime(t.duration)}</span>
-            <button type="button" class="icon-btn track-more-btn" data-menu-id="${escapeHtml(t.id)}" title="Меню трека">⋮</button>
+            <button type="button" class="icon-btn track-more-btn" data-menu-id="${escapeHtml(t.id)}" title="Меню трека" aria-label="Меню трека">⋮</button>
           </div>
         </div>
       `;
@@ -1685,18 +1826,18 @@
     const miniTitle = document.getElementById('miniTitle');
     const miniArtist = document.getElementById('miniArtist');
     const miniCover = document.getElementById('miniCover');
-    const miniPlay = document.getElementById('miniPlay');
+    const miniPlayIcon = document.getElementById('miniPlayIcon');
 
     const fsTitle = document.getElementById('fsTitle');
     const fsArtist = document.getElementById('fsArtist');
     const fsCover = document.getElementById('fsCover');
     const fsBg = document.getElementById('fsBg');
-    const fsPlay = document.getElementById('fsPlay');
+    const fsPlayIcon = document.getElementById('fsPlayIcon');
     const fsFavIconBtn = document.getElementById('fsFavIconBtn');
 
-    const iconPlay = state.isPlaying ? '⏸' : '▶';
-    miniPlay.textContent = iconPlay;
-    fsPlay.textContent = iconPlay;
+    const shapeSvg = state.isPlaying ? PAUSE_SVG : PLAY_SVG;
+    miniPlayIcon.innerHTML = shapeSvg;
+    fsPlayIcon.innerHTML = shapeSvg;
 
     if (!track) {
       miniTitle.textContent = 'Выберите трек';
@@ -1706,8 +1847,7 @@
       fsArtist.textContent = '—';
       fsCover.innerHTML = '<span class="vinyl-placeholder">♪</span>';
       fsBg.style.backgroundImage = '';
-      fsFavIconBtn.textContent = '♡';
-      fsFavIconBtn.classList.remove('active');
+      fsFavIconBtn.classList.remove('fav-active');
       updateVinylSpinState();
       return;
     }
@@ -1727,8 +1867,7 @@
       fsBg.style.backgroundImage = state.settings.wallpaper ? `url("${state.settings.wallpaper}")` : '';
     }
 
-    fsFavIconBtn.textContent = track.favorite ? '♥' : '♡';
-    fsFavIconBtn.classList.toggle('active', Boolean(track.favorite));
+    fsFavIconBtn.classList.toggle('fav-active', Boolean(track.favorite));
     updateVinylSpinState();
   }
 
@@ -1820,11 +1959,12 @@
   function updateShuffleRepeatButtons() {
     const shBtn = document.getElementById('fsShuffle');
     const repBtn = document.getElementById('fsRepeat');
+    const repIcon = document.getElementById('fsRepeatIcon');
     shBtn.classList.toggle('active', Boolean(state.settings.shuffle));
 
     const mode = state.settings.repeatMode;
     repBtn.classList.toggle('active', mode !== 'none');
-    repBtn.textContent = mode === 'one' ? '🔂' : '🔁';
+    repIcon.innerHTML = mode === 'one' ? REPEAT_ONE_SVG : REPEAT_ALL_SVG;
     repBtn.title = mode === 'one' ? 'Повтор: один трек' : (mode === 'all' ? 'Повтор: список' : 'Повтор: выкл');
   }
 
@@ -1879,7 +2019,7 @@
     state.menuTrackId = trackId;
 
     const menu = document.getElementById('trackMenu');
-    document.getElementById('menuToggleFav').textContent = track.favorite ? '♥ Убрать из избранного' : '♡ В избранное';
+    document.getElementById('menuToggleFav').textContent = track.favorite ? 'Убрать из избранного' : 'В избранное';
 
     const plBox = document.getElementById('menuPlaylistsList');
     if (!state.playlists.length) {
@@ -1931,7 +2071,7 @@
     document.getElementById('lyricsModalBody').textContent = (track.lyrics && track.lyrics.trim())
       ? track.lyrics
       : 'Для этого трека текст пока не добавлен.';
-    document.getElementById('lyricsModal').classList.add('open');
+    openModalView('lyricsModal', 'modal-lyrics');
   }
 
   function openEditModal(trackId) {
@@ -1941,7 +2081,7 @@
     document.getElementById('editTitle').value = track.title || '';
     document.getElementById('editArtist').value = track.artist || '';
     document.getElementById('editLyrics').value = track.lyrics || '';
-    document.getElementById('editModal').classList.add('open');
+    openModalView('editModal', 'modal-edit');
   }
 
   function exportMetadataJson() {
@@ -2022,6 +2162,21 @@
   }
 
   function bindEvents() {
+    window.addEventListener('popstate', () => {
+      if (state.ignorePopstateOnce) {
+        state.ignorePopstateOnce = false;
+        return;
+      }
+      const openModal = getOpenModalEl();
+      if (openModal) {
+        closeModalView(openModal, true);
+        return;
+      }
+      if (isFullscreenOpen()) {
+        closeFullscreenView(true);
+      }
+    });
+
     document.getElementById('kaomojiDisplay').addEventListener('click', setRandomKaomoji);
 
     document.getElementById('btnAddFiles').addEventListener('click', () => {
@@ -2034,7 +2189,7 @@
 
     document.getElementById('btnNewPlaylist').addEventListener('click', () => {
       document.getElementById('playlistNameInput').value = '';
-      document.getElementById('playlistModal').classList.add('open');
+      openModalView('playlistModal', 'modal-playlist');
       setTimeout(() => document.getElementById('playlistNameInput').focus(), 40);
     });
 
@@ -2044,7 +2199,7 @@
       const pl = { id: `pl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, name };
       state.playlists.push(pl);
       await idbPut('playlists', pl);
-      document.getElementById('playlistModal').classList.remove('open');
+      closeModalView(document.getElementById('playlistModal'));
       renderChips();
       showToast(`Плейлист «${name}» создан`);
     });
@@ -2080,12 +2235,8 @@
       e.stopPropagation();
       playAdjacent(1);
     });
-    document.getElementById('openFullscreen').addEventListener('click', () => {
-      document.getElementById('fullscreenPlayer').classList.add('open');
-    });
-    document.getElementById('closeFullscreen').addEventListener('click', () => {
-      document.getElementById('fullscreenPlayer').classList.remove('open');
-    });
+    document.getElementById('openFullscreen').addEventListener('click', openFullscreenView);
+    document.getElementById('closeFullscreen').addEventListener('click', () => closeFullscreenView(false));
 
     document.getElementById('miniProgressBar').addEventListener('click', (e) => {
       if (!audioEl.duration) return;
@@ -2257,13 +2408,13 @@
 
     document.querySelectorAll('[data-close]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.getElementById(btn.dataset.close).classList.remove('open');
+        closeModalView(document.getElementById(btn.dataset.close));
       });
     });
 
     document.getElementById('lyricsEditSwitchBtn').addEventListener('click', () => {
       const id = state.lyricsTrackId;
-      document.getElementById('lyricsModal').classList.remove('open');
+      closeModalView(document.getElementById('lyricsModal'));
       if (id) openEditModal(id);
     });
 
@@ -2294,14 +2445,14 @@
       track.artist = document.getElementById('editArtist').value.trim() || 'Неизвестный исполнитель';
       track.lyrics = document.getElementById('editLyrics').value;
       await idbPut('tracks', track);
-      document.getElementById('editModal').classList.remove('open');
+      closeModalView(document.getElementById('editModal'));
       updatePlayerUI();
       renderTrackList();
       showToast('Сохранено');
     });
 
     document.getElementById('btnSettings').addEventListener('click', () => {
-      document.getElementById('settingsModal').classList.add('open');
+      openModalView('settingsModal', 'modal-settings');
       drawColorWheel();
     });
 
@@ -2374,12 +2525,18 @@
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName || '').toLowerCase();
       const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
-      const hasOpenModal = Boolean(document.querySelector('.modal-backdrop.open'));
+      const hasOpenModal = Boolean(getOpenModalEl());
 
       if (e.key === 'Escape') {
         closeTrackMenu();
-        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
-        return;
+        if (hasOpenModal) {
+          closeModalView(getOpenModalEl());
+          return;
+        }
+        if (isFullscreenOpen()) {
+          closeFullscreenView();
+          return;
+        }
       }
 
       if (isTyping || hasOpenModal) return;
