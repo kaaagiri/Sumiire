@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
-<title>Sumire — Локальный аудиоплеер</title>
+<title>Sumire</title>
 <style>
   :root {
     --bg-main: #0c0d12;
@@ -23,6 +23,7 @@
     --backdrop-dim: 0.62;
     --pulse: 0;
     --radius: 16px;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
@@ -54,7 +55,7 @@
     color: var(--text-main);
     overflow: hidden;
     overflow-x: hidden;
-    transition: background-color 0.22s ease, color 0.22s ease;
+    transition: background-color 0.28s var(--ease-smooth), color 0.28s var(--ease-smooth);
   }
 
   svg.ui-icon {
@@ -85,7 +86,7 @@
     transform: translateZ(0) scale(1.05);
     will-change: transform, opacity;
     opacity: 0;
-    transition: opacity 0.35s ease, background-image 0.35s ease;
+    transition: opacity 0.42s var(--ease-smooth), background-image 0.42s var(--ease-smooth);
   }
 
   .bg-wallpaper.active {
@@ -97,7 +98,7 @@
     inset: 0;
     background: var(--bg-main);
     opacity: var(--backdrop-dim);
-    transition: opacity 0.2s ease, background-color 0.22s ease;
+    transition: opacity 0.28s var(--ease-smooth), background-color 0.28s var(--ease-smooth);
   }
 
   .app-shell {
@@ -154,11 +155,16 @@
     cursor: pointer;
     user-select: none;
     white-space: nowrap;
+    transition: background 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth), transform 0.2s var(--ease-smooth);
   }
 
   .kaomoji-chip:hover {
     border-color: var(--accent);
     background: var(--bg-hover);
+  }
+
+  .kaomoji-chip:active {
+    transform: scale(0.95);
   }
 
   .topbar-actions {
@@ -239,7 +245,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    transition: background 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth), color 0.22s var(--ease-smooth), transform 0.18s var(--ease-smooth);
   }
 
   button:hover, .btn:hover {
@@ -248,7 +254,7 @@
   }
 
   button:active, .btn:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
   }
 
   button.primary {
@@ -299,6 +305,7 @@
     font-family: inherit;
     font-size: 0.9rem;
     outline: none;
+    transition: border-color 0.22s var(--ease-smooth), background 0.22s var(--ease-smooth);
   }
 
   .search-box input:focus {
@@ -317,6 +324,7 @@
     font-family: inherit;
     font-size: 0.84rem;
     outline: none;
+    transition: border-color 0.22s var(--ease-smooth), background 0.22s var(--ease-smooth);
   }
 
   .chips-scroll {
@@ -338,7 +346,11 @@
     border: 1px solid var(--border);
     color: var(--text-muted);
     cursor: pointer;
-    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    transition: background 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth), color 0.22s var(--ease-smooth), transform 0.18s var(--ease-smooth);
+  }
+
+  .chip:active {
+    transform: scale(0.96);
   }
 
   .chip.active {
@@ -366,6 +378,7 @@
     border-radius: 14px;
     background: var(--bg-surface);
     border: 1px solid var(--border);
+    transition: opacity 0.24s var(--ease-smooth), transform 0.24s var(--ease-smooth);
   }
 
   .group-subbar-title {
@@ -380,7 +393,13 @@
   .group-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-    gap: 10px;
+    gap: 12px;
+  }
+
+  .group-grid.albums-grid,
+  .group-grid.artists-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .group-card {
@@ -394,12 +413,18 @@
     gap: 9px;
     content-visibility: auto;
     contain-intrinsic-size: 210px;
-    transition: background 0.14s ease, border-color 0.14s ease;
+    transition: background 0.24s var(--ease-smooth), border-color 0.24s var(--ease-smooth), transform 0.24s var(--ease-smooth), box-shadow 0.24s var(--ease-smooth);
   }
 
   .group-card:hover {
     background: var(--bg-hover);
     border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  .group-card:active {
+    transform: scale(0.98);
   }
 
   .group-cover {
@@ -425,6 +450,11 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.35s var(--ease-smooth);
+  }
+
+  .group-card:hover .group-cover img {
+    transform: scale(1.03);
   }
 
   .group-name {
@@ -462,11 +492,16 @@
     position: relative;
     content-visibility: auto;
     contain-intrinsic-size: 68px;
-    transition: background 0.14s ease, border-color 0.14s ease;
+    transition: background 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth), transform 0.2s var(--ease-smooth);
   }
 
   .track-item:hover {
     background: var(--bg-hover);
+    transform: translateX(2px);
+  }
+
+  .track-item:active {
+    transform: scale(0.99);
   }
 
   .track-item.playing {
@@ -551,13 +586,22 @@
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 6px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
     backdrop-filter: blur(16px);
-    display: none;
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+    transform-origin: top right;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.22s var(--ease-smooth), transform 0.24s var(--ease-smooth), visibility 0s linear 0.24s;
   }
 
   .track-menu.open, .fs-overflow-menu.open {
-    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    visibility: visible;
+    transition: opacity 0.22s var(--ease-smooth), transform 0.24s var(--ease-smooth), visibility 0s linear 0s;
   }
 
   .menu-item {
@@ -569,11 +613,13 @@
     padding: 8px 11px;
     font-size: 0.85rem;
     text-align: left;
+    transition: background 0.18s var(--ease-smooth), transform 0.16s var(--ease-smooth);
   }
 
   .menu-item:hover {
     background: var(--bg-hover);
     border: none;
+    transform: translateX(2px);
   }
 
   .menu-item.active {
@@ -614,6 +660,7 @@
     border-radius: 8px;
     font-size: 0.84rem;
     cursor: pointer;
+    transition: background 0.18s var(--ease-smooth);
   }
 
   .playlist-toggle-row:hover {
@@ -633,6 +680,7 @@
     padding: 10px 14px;
     backdrop-filter: blur(16px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    transition: border-color 0.24s var(--ease-smooth), box-shadow 0.24s var(--ease-smooth);
   }
 
   .mini-progress-bar {
@@ -649,6 +697,7 @@
     width: 0%;
     background: var(--accent);
     will-change: width;
+    transition: width 0.12s linear;
   }
 
   .mini-row {
@@ -698,18 +747,27 @@
     max-width: 100vw;
     z-index: 45;
     background: var(--bg-main);
-    display: none;
+    display: flex;
     flex-direction: column;
     padding: 16px 18px 26px;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+    pointer-events: none;
+    visibility: hidden;
     will-change: transform, opacity;
+    transition: opacity 0.28s var(--ease-smooth), transform 0.32s var(--ease-smooth), visibility 0s linear 0.32s;
   }
 
   .fullscreen-player.open {
-    display: flex;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto;
+    visibility: visible;
+    transition: opacity 0.28s var(--ease-smooth), transform 0.32s var(--ease-smooth), visibility 0s linear 0s;
   }
 
   .fullscreen-player.dragging {
@@ -717,7 +775,7 @@
   }
 
   .fullscreen-player.settling {
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    transition: transform 0.26s var(--ease-smooth), opacity 0.26s var(--ease-smooth);
   }
 
   .fs-bg {
@@ -729,6 +787,7 @@
     filter: blur(36px) saturate(1.15);
     opacity: 0.35;
     transform: translateZ(0);
+    transition: background-image 0.38s var(--ease-smooth);
   }
 
   .fs-header {
@@ -772,10 +831,71 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px;
-    border-radius: 32px;
-    box-shadow: 0 0 calc(16px + var(--pulse) * 34px) rgba(108, 135, 168, calc(0.18 + var(--pulse) * 0.45));
+    padding: 16px;
+    border-radius: 50%;
+    overflow: visible;
+    box-shadow: 0 0 calc(16px + var(--pulse) * 32px) rgba(108, 135, 168, calc(0.16 + var(--pulse) * 0.42));
     will-change: box-shadow;
+    transition: border-radius 0.32s var(--ease-smooth);
+  }
+
+  .sound-wave {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(270px, 68vw);
+    height: min(270px, 68vw);
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+    will-change: transform, opacity;
+    transition: border-radius 0.32s var(--ease-smooth), width 0.32s var(--ease-smooth), height 0.32s var(--ease-smooth);
+  }
+
+  .cover-stage.shape-stage-rounded .sound-wave {
+    border-radius: 28px;
+  }
+
+  .cover-stage.shape-stage-full .sound-wave {
+    width: min(296px, 74vw);
+    height: min(296px, 74vw);
+    border-radius: 18px;
+  }
+
+  .sound-wave.w1 {
+    animation: musicWave 2.2s cubic-bezier(0.16, 0.84, 0.44, 1) infinite;
+  }
+
+  .sound-wave.w2 {
+    animation: musicWave 2.2s cubic-bezier(0.16, 0.84, 0.44, 1) infinite;
+    animation-delay: -0.73s;
+  }
+
+  .sound-wave.w3 {
+    animation: musicWave 2.2s cubic-bezier(0.16, 0.84, 0.44, 1) infinite;
+    animation-delay: -1.46s;
+  }
+
+  .cover-stage:not(.active-waves) .sound-wave {
+    animation-play-state: paused;
+    opacity: 0 !important;
+  }
+
+  @keyframes musicWave {
+    0% {
+      transform: translate(-50%, -50%) scale(calc(0.98 + var(--pulse) * 0.08));
+      opacity: calc(0.14 + var(--pulse) * 0.55);
+    }
+    70% {
+      opacity: calc(0.05 + var(--pulse) * 0.2);
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(calc(1.24 + var(--pulse) * 0.24));
+      opacity: 0;
+    }
   }
 
   .cover-art {
@@ -790,8 +910,9 @@
     color: var(--text-main);
     overflow: hidden;
     position: relative;
+    z-index: 2;
     will-change: transform, opacity;
-    transition: border-radius 0.3s ease, width 0.3s ease, height 0.3s ease, opacity 0.25s ease, transform 0.25s ease;
+    transition: border-radius 0.34s var(--ease-smooth), width 0.34s var(--ease-smooth), height 0.34s var(--ease-smooth), opacity 0.28s var(--ease-smooth), transform 0.28s var(--ease-smooth);
   }
 
   .cover-art.switching {
@@ -849,6 +970,7 @@
     background: var(--accent);
     border-radius: 999px;
     will-change: width;
+    transition: width 0.08s linear;
   }
 
   .fs-title-block {
@@ -992,14 +1114,21 @@
     z-index: 70;
     background: rgba(0, 0, 0, 0.58);
     backdrop-filter: blur(6px);
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: center;
     padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.24s var(--ease-smooth), visibility 0s linear 0.24s;
   }
 
   .modal-backdrop.open {
-    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition: opacity 0.24s var(--ease-smooth), visibility 0s linear 0s;
   }
 
   .modal-card {
@@ -1011,6 +1140,14 @@
     border-radius: 20px;
     padding: 20px;
     box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+    transition: opacity 0.26s var(--ease-smooth), transform 0.28s var(--ease-smooth);
+  }
+
+  .modal-backdrop.open .modal-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 
   .modal-header {
@@ -1078,7 +1215,7 @@
     position: fixed;
     top: 18px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate(-50%, -8px) scale(0.97);
     z-index: 90;
     background: var(--bg-surface-strong);
     border: 1px solid var(--accent);
@@ -1088,11 +1225,16 @@
     font-size: 0.84rem;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.24s var(--ease-smooth), transform 0.26s var(--ease-smooth);
+  }
+
+  .toast.toast-quick {
+    transition: opacity 0.28s var(--ease-smooth), transform 0.28s var(--ease-smooth);
   }
 
   .toast.show {
     opacity: 1;
+    transform: translate(-50%, 0) scale(1);
   }
 
   input[type="file"] {
@@ -1274,6 +1416,9 @@
 
   <div class="fs-body">
     <div class="cover-stage" id="coverStage">
+      <span class="sound-wave w1" aria-hidden="true"></span>
+      <span class="sound-wave w2" aria-hidden="true"></span>
+      <span class="sound-wave w3" aria-hidden="true"></span>
       <div class="cover-art shape-vinyl paused" id="fsCover">
         <span class="vinyl-placeholder">♪</span>
       </div>
@@ -1571,13 +1716,20 @@
   let rafId = null;
   let lastPulseUpdate = 0;
 
-  function showToast(msg) {
+  function showToast(msg, opts = {}) {
     const el = document.getElementById('toast');
     if (!el) return;
+    const duration = opts.duration ?? 2200;
+    const quick = Boolean(opts.quick);
     el.textContent = msg;
-    el.classList.add('show');
+    el.classList.toggle('toast-quick', quick);
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    requestAnimationFrame(() => {
+      el.classList.add('show');
+    });
+    showToast._t = setTimeout(() => {
+      el.classList.remove('show');
+    }, duration);
   }
 
   function formatTime(sec) {
@@ -1704,13 +1856,13 @@
     }
 
     const rect = btn.getBoundingClientRect();
-    menu.classList.add('open');
-    btn.classList.add('menu-open');
     const menuWidth = 236;
     const left = Math.min(window.innerWidth - menuWidth - 12, Math.max(12, rect.right - menuWidth));
     const top = Math.min(window.innerHeight - 360, Math.max(12, rect.bottom + 8));
     menu.style.left = `${left}px`;
     menu.style.top = `${top}px`;
+    btn.classList.add('menu-open');
+    requestAnimationFrame(() => menu.classList.add('open'));
   }
 
   function setRandomKaomoji() {
@@ -2082,8 +2234,14 @@
   function applyCoverShape(shape) {
     state.settings.coverShape = shape;
     const fsCover = document.getElementById('fsCover');
+    const coverStage = document.getElementById('coverStage');
     fsCover.classList.remove('shape-vinyl', 'shape-rounded', 'shape-full');
     fsCover.classList.add(`shape-${shape}`);
+
+    if (coverStage) {
+      coverStage.classList.remove('shape-stage-vinyl', 'shape-stage-rounded', 'shape-stage-full');
+      coverStage.classList.add(`shape-stage-${shape}`);
+    }
 
     document.querySelectorAll('.fs-shape-option').forEach(btn => {
       const isActive = btn.dataset.shape === shape;
@@ -2096,8 +2254,12 @@
 
   function updateVinylSpinState() {
     const fsCover = document.getElementById('fsCover');
+    const coverStage = document.getElementById('coverStage');
     fsCover.classList.toggle('spinning', state.isPlaying && state.settings.coverShape === 'vinyl');
     fsCover.classList.toggle('paused', !state.isPlaying && state.settings.coverShape === 'vinyl');
+    if (coverStage) {
+      coverStage.classList.toggle('active-waves', Boolean(state.isPlaying));
+    }
   }
 
   function sortTrackArray(list) {
@@ -2283,7 +2445,7 @@
       return;
     }
 
-    listEl.className = 'group-grid';
+    listEl.className = 'group-grid albums-grid';
     listEl.innerHTML = albums.map(al => {
       const coverHtml = al.coverData
         ? `<img src="${al.coverData}" alt="" loading="lazy" decoding="async">`
@@ -2361,7 +2523,7 @@
       return;
     }
 
-    listEl.className = 'group-grid';
+    listEl.className = 'group-grid artists-grid';
     listEl.innerHTML = artists.map(ar => {
       const coverHtml = ar.coverData
         ? `<img src="${ar.coverData}" alt="" loading="lazy" decoding="async">`
@@ -2657,11 +2819,11 @@
     }
 
     const rect = anchorEl.getBoundingClientRect();
-    menu.classList.add('open');
     const left = Math.min(window.innerWidth - 248, Math.max(12, rect.right - 232));
     const top = Math.min(window.innerHeight - 280, Math.max(12, rect.bottom + 4));
     menu.style.left = `${left}px`;
     menu.style.top = `${top}px`;
+    requestAnimationFrame(() => menu.classList.add('open'));
   }
 
   function closeTrackMenu() {
@@ -2821,7 +2983,7 @@
       state.settings.shuffle = !state.settings.shuffle;
       updateShuffleRepeatButtons();
       await idbSetMeta('settings', state.settings);
-      showToast(state.settings.shuffle ? 'Перемешивание включено' : 'Перемешивание выключено');
+      showToast(state.settings.shuffle ? 'Перемешивание включено' : 'Перемешивание выключено', { duration: 1150, quick: true });
       if (state.settings.shuffle) {
         const pool = getFilteredTracks();
         if (pool.length) {
@@ -2994,6 +3156,7 @@
       state.settings.shuffle = !state.settings.shuffle;
       updateShuffleRepeatButtons();
       await idbSetMeta('settings', state.settings);
+      showToast(state.settings.shuffle ? 'Перемешивание включено' : 'Перемешивание выключено', { duration: 1150, quick: true });
     });
 
     document.getElementById('fsRepeat').addEventListener('click', async () => {
