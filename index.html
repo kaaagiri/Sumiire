@@ -47,10 +47,13 @@
 
   html, body {
     height: 100%;
+    width: 100%;
+    max-width: 100vw;
     font-family: var(--font-sans);
     background-color: var(--bg-main);
     color: var(--text-main);
     overflow: hidden;
+    overflow-x: hidden;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
@@ -100,6 +103,7 @@
     position: relative;
     z-index: 1;
     height: 100%;
+    width: 100%;
     display: flex;
     flex-direction: column;
     max-width: 1120px;
@@ -391,37 +395,52 @@
     border-radius: var(--radius);
   }
 
-  .track-menu {
+  .track-menu, .fs-overflow-menu {
     position: fixed;
     z-index: 60;
-    width: 240px;
+    width: 224px;
+    max-width: calc(100vw - 24px);
     background: var(--bg-surface-strong);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 6px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     backdrop-filter: blur(20px);
     display: none;
   }
 
-  .track-menu.open {
+  .track-menu.open, .fs-overflow-menu.open {
     display: block;
   }
 
   .menu-item {
     width: 100%;
-    justify-content: flex-start;
+    justify-content: space-between;
     background: transparent;
     border: none;
-    border-radius: 9px;
-    padding: 8px 10px;
+    border-radius: 10px;
+    padding: 9px 11px;
     font-size: 0.85rem;
     text-align: left;
+    backdrop-filter: none;
   }
 
   .menu-item:hover {
     background: var(--bg-hover);
     border: none;
+  }
+
+  .menu-item.active {
+    background: var(--accent-soft);
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  .shape-check {
+    font-size: 0.85rem;
+    color: var(--accent);
+    min-width: 14px;
+    text-align: right;
   }
 
   .menu-sep {
@@ -435,7 +454,7 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--text-muted);
-    padding: 4px 10px;
+    padding: 4px 11px;
   }
 
   .playlist-toggle-row {
@@ -526,12 +545,15 @@
   .fullscreen-player {
     position: fixed;
     inset: 0;
+    width: 100vw;
+    max-width: 100vw;
     z-index: 45;
     background: var(--bg-main);
     display: none;
     flex-direction: column;
-    padding: 18px 20px 28px;
+    padding: 16px 18px 26px;
     overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .fullscreen-player.open {
@@ -552,18 +574,27 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    max-width: 560px;
+    gap: 12px;
     width: 100%;
-    margin: 0 auto 16px;
+    max-width: 560px;
+    margin: 0 auto 12px;
   }
 
-  .collapse-arrow-btn {
-    width: 34px;
-    height: 34px;
+  .fs-top-circle {
+    width: 36px;
+    height: 36px;
     padding: 0;
     border-radius: 50%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    backdrop-filter: blur(14px);
     flex-shrink: 0;
+  }
+
+  .fs-top-circle.menu-open {
+    background: var(--accent-soft);
+    border-color: var(--accent);
   }
 
   .fs-body {
@@ -581,15 +612,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 12px;
     border-radius: 32px;
     box-shadow: 0 0 calc(16px + var(--pulse) * 34px) rgba(108, 135, 168, calc(0.18 + var(--pulse) * 0.45));
     transition: box-shadow 0.08s linear;
   }
 
   .cover-art {
-    width: min(280px, 70vw);
-    height: min(280px, 70vw);
+    width: min(270px, 68vw);
+    height: min(270px, 68vw);
     background: var(--bg-surface);
     border: 2px solid var(--border);
     display: flex;
@@ -632,8 +663,8 @@
   }
 
   .cover-art.shape-full {
-    width: min(310px, 78vw);
-    height: min(310px, 78vw);
+    width: min(296px, 74vw);
+    height: min(296px, 74vw);
     border-radius: 18px;
   }
 
@@ -641,32 +672,6 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  .shape-switcher {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    background: var(--bg-surface);
-    padding: 3px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-  }
-
-  .shape-btn {
-    padding: 5px 10px;
-    font-size: 0.76rem;
-    border-radius: 999px;
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    backdrop-filter: none;
-  }
-
-  .shape-btn.active {
-    background: var(--accent-soft);
-    color: var(--text-main);
-    font-weight: 600;
   }
 
   .audio-meter {
@@ -723,12 +728,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .ctrl-circle {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     border-radius: 50%;
     color: var(--text-main);
@@ -746,8 +752,8 @@
   }
 
   .play-big {
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     padding: 0;
     border-radius: 50%;
   }
@@ -761,7 +767,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
@@ -987,10 +993,10 @@
 </div>
 
 <div id="trackMenu" class="track-menu">
-  <button type="button" class="menu-item" id="menuToggleFav">В избранное</button>
-  <button type="button" class="menu-item" id="menuOpenLyrics">Открыть текст</button>
-  <button type="button" class="menu-item" id="menuEditMeta">Редактировать инфо / текст</button>
-  <button type="button" class="menu-item" id="menuDeleteTrack" style="color:#ff6b7b;">Удалить трек</button>
+  <button type="button" class="menu-item" id="menuToggleFav"><span>В избранное</span></button>
+  <button type="button" class="menu-item" id="menuOpenLyrics"><span>Открыть текст</span></button>
+  <button type="button" class="menu-item" id="menuEditMeta"><span>Редактировать инфо / текст</span></button>
+  <button type="button" class="menu-item" id="menuDeleteTrack" style="color:#ff6b7b;"><span>Удалить трек</span></button>
   <div class="menu-sep"></div>
   <div class="menu-section-title">Плейлисты</div>
   <div id="menuPlaylistsList"></div>
@@ -1033,22 +1039,40 @@
 <div class="fullscreen-player" id="fullscreenPlayer">
   <div class="fs-bg" id="fsBg"></div>
   <div class="fs-header">
-    <button type="button" class="collapse-arrow-btn" id="closeFullscreen" title="Свернуть" aria-label="Свернуть">
+    <button type="button" class="fs-top-circle" id="closeFullscreen" title="Свернуть" aria-label="Свернуть">
       <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
     </button>
-    <div class="shape-switcher" id="shapeSwitcher">
-      <button type="button" class="shape-btn active" data-shape="vinyl">Пластинка</button>
-      <button type="button" class="shape-btn" data-shape="rounded">Квадрат</button>
-      <button type="button" class="shape-btn" data-shape="full">Карточка</button>
-    </div>
-    <button type="button" id="fsLyricsBtn">
-      <svg class="ui-icon" viewBox="0 0 24 24" style="width:15px;height:15px;">
+
+    <button type="button" class="fs-top-circle" id="fsMoreBtn" title="Опции плеера" aria-label="Опции плеера">
+      <svg class="ui-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="5.5" r="1.4" fill="currentColor" stroke="none"></circle>
+        <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"></circle>
+        <circle cx="12" cy="18.5" r="1.4" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </button>
+  </div>
+
+  <div id="fsOverflowMenu" class="fs-overflow-menu">
+    <button type="button" class="menu-item" id="fsMenuLyricsBtn">
+      <span>Текст песни</span>
+      <svg class="ui-icon" viewBox="0 0 24 24" style="width:15px;height:15px;opacity:0.8;">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
         <polyline points="14 2 14 8 20 8"></polyline>
-        <line x1="8" y1="13" x2="16" y2="13"></line>
-        <line x1="8" y1="17" x2="13" y2="17"></line>
       </svg>
-      <span>Текст</span>
+    </button>
+    <div class="menu-sep"></div>
+    <div class="menu-section-title">Форма обложки</div>
+    <button type="button" class="menu-item fs-shape-option" data-shape="vinyl">
+      <span>Пластинка</span>
+      <span class="shape-check"></span>
+    </button>
+    <button type="button" class="menu-item fs-shape-option" data-shape="rounded">
+      <span>Квадрат</span>
+      <span class="shape-check"></span>
+    </button>
+    <button type="button" class="menu-item fs-shape-option" data-shape="full">
+      <span>Карточка</span>
+      <span class="shape-check"></span>
     </button>
   </div>
 
@@ -1389,6 +1413,7 @@
   }
 
   function closeFullscreenView(fromPopstate = false) {
+    closeFsOverflowMenu();
     const fs = document.getElementById('fullscreenPlayer');
     if (!fs.classList.contains('open')) return;
     fs.classList.remove('open');
@@ -1406,6 +1431,33 @@
     if (!modalEl || !modalEl.classList.contains('open')) return;
     modalEl.classList.remove('open');
     if (!fromPopstate) popNavIfNeeded();
+  }
+
+  function closeFsOverflowMenu() {
+    const menu = document.getElementById('fsOverflowMenu');
+    const btn = document.getElementById('fsMoreBtn');
+    if (menu) menu.classList.remove('open');
+    if (btn) btn.classList.remove('menu-open');
+  }
+
+  function toggleFsOverflowMenu() {
+    const menu = document.getElementById('fsOverflowMenu');
+    const btn = document.getElementById('fsMoreBtn');
+    if (!menu || !btn) return;
+
+    if (menu.classList.contains('open')) {
+      closeFsOverflowMenu();
+      return;
+    }
+
+    const rect = btn.getBoundingClientRect();
+    menu.classList.add('open');
+    btn.classList.add('menu-open');
+    const menuWidth = 224;
+    const left = Math.min(window.innerWidth - menuWidth - 12, Math.max(12, rect.right - menuWidth));
+    const top = Math.min(window.innerHeight - 240, rect.bottom + 8);
+    menu.style.left = `${left}px`;
+    menu.style.top = `${top}px`;
   }
 
   function setRandomKaomoji() {
@@ -1699,8 +1751,11 @@
     fsCover.classList.remove('shape-vinyl', 'shape-rounded', 'shape-full');
     fsCover.classList.add(`shape-${shape}`);
 
-    document.querySelectorAll('#shapeSwitcher .shape-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.shape === shape);
+    document.querySelectorAll('.fs-shape-option').forEach(btn => {
+      const isActive = btn.dataset.shape === shape;
+      btn.classList.toggle('active', isActive);
+      const checkEl = btn.querySelector('.shape-check');
+      if (checkEl) checkEl.textContent = isActive ? '✓' : '';
     });
     updateVinylSpinState();
   }
@@ -2019,11 +2074,11 @@
     state.menuTrackId = trackId;
 
     const menu = document.getElementById('trackMenu');
-    document.getElementById('menuToggleFav').textContent = track.favorite ? 'Убрать из избранного' : 'В избранное';
+    document.getElementById('menuToggleFav').querySelector('span').textContent = track.favorite ? 'Убрать из избранного' : 'В избранное';
 
     const plBox = document.getElementById('menuPlaylistsList');
     if (!state.playlists.length) {
-      plBox.innerHTML = `<div style="padding:6px 10px; font-size:0.8rem; color:var(--text-muted);">Нет плейлистов</div>`;
+      plBox.innerHTML = `<div style="padding:6px 11px; font-size:0.8rem; color:var(--text-muted);">Нет плейлистов</div>`;
     } else {
       plBox.innerHTML = state.playlists.map(pl => {
         const checked = Array.isArray(track.playlists) && track.playlists.includes(pl.id);
@@ -2052,7 +2107,7 @@
 
     const rect = anchorEl.getBoundingClientRect();
     menu.classList.add('open');
-    const left = Math.min(window.innerWidth - 256, Math.max(12, rect.right - 235));
+    const left = Math.min(window.innerWidth - 236, Math.max(12, rect.right - 220));
     const top = Math.min(window.innerHeight - 280, Math.max(12, rect.bottom + 4));
     menu.style.left = `${left}px`;
     menu.style.top = `${top}px`;
@@ -2238,6 +2293,25 @@
     document.getElementById('openFullscreen').addEventListener('click', openFullscreenView);
     document.getElementById('closeFullscreen').addEventListener('click', () => closeFullscreenView(false));
 
+    document.getElementById('fsMoreBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFsOverflowMenu();
+    });
+
+    document.getElementById('fsMenuLyricsBtn').addEventListener('click', () => {
+      closeFsOverflowMenu();
+      if (state.currentTrackId) openLyricsModal(state.currentTrackId);
+      else showToast('Сначала выберите трек');
+    });
+
+    document.querySelectorAll('.fs-shape-option').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        applyCoverShape(btn.dataset.shape);
+        closeFsOverflowMenu();
+        await idbSetMeta('settings', state.settings);
+      });
+    });
+
     document.getElementById('miniProgressBar').addEventListener('click', (e) => {
       if (!audioEl.duration) return;
       const rect = e.currentTarget.getBoundingClientRect();
@@ -2281,17 +2355,6 @@
         await idbSetMeta('settings', state.settings);
         showToast(`Скорость: ${rate}x`);
       });
-    });
-
-    document.querySelectorAll('#shapeSwitcher .shape-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        applyCoverShape(btn.dataset.shape);
-        await idbSetMeta('settings', state.settings);
-      });
-    });
-
-    document.getElementById('fsLyricsBtn').addEventListener('click', () => {
-      if (state.currentTrackId) openLyricsModal(state.currentTrackId);
     });
 
     document.getElementById('fsEditBtn').addEventListener('click', () => {
@@ -2403,6 +2466,9 @@
     document.addEventListener('click', (e) => {
       if (!e.target.closest('#trackMenu') && !e.target.closest('.track-more-btn')) {
         closeTrackMenu();
+      }
+      if (!e.target.closest('#fsOverflowMenu') && !e.target.closest('#fsMoreBtn')) {
+        closeFsOverflowMenu();
       }
     });
 
@@ -2529,6 +2595,7 @@
 
       if (e.key === 'Escape') {
         closeTrackMenu();
+        closeFsOverflowMenu();
         if (hasOpenModal) {
           closeModalView(getOpenModalEl());
           return;
