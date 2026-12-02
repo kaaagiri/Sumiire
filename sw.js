@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sumire-player-v8.6';
+const CACHE_NAME = 'sumire-player-v8.7';
 const ASSETS = [
   './',
   './index.html',
