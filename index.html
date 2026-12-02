@@ -300,6 +300,96 @@
     padding-right: 4px;
   }
 
+  .group-subbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+
+  .group-subbar-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 10px;
+  }
+
+  .group-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    backdrop-filter: blur(12px);
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+  }
+
+  .group-card:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent);
+  }
+
+  .group-card:active {
+    transform: scale(0.98);
+  }
+
+  .group-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+    overflow: hidden;
+  }
+
+  .group-cover.artist-round {
+    border-radius: 50%;
+  }
+
+  .group-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .group-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .group-meta {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .track-list {
     display: flex;
     flex-direction: column;
@@ -398,8 +488,10 @@
   .track-menu, .fs-overflow-menu {
     position: fixed;
     z-index: 60;
-    width: 224px;
+    width: 236px;
     max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
     background: var(--bg-surface-strong);
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -419,7 +511,7 @@
     background: transparent;
     border: none;
     border-radius: 10px;
-    padding: 9px 11px;
+    padding: 8px 11px;
     font-size: 0.85rem;
     text-align: left;
     backdrop-filter: none;
@@ -436,7 +528,7 @@
     font-weight: 600;
   }
 
-  .shape-check {
+  .shape-check, .sleep-check {
     font-size: 0.85rem;
     color: var(--accent);
     min-width: 14px;
@@ -455,6 +547,9 @@
     letter-spacing: 0.05em;
     color: var(--text-muted);
     padding: 4px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .playlist-toggle-row {
@@ -973,7 +1068,7 @@
   <section class="controls-bar">
     <div class="search-row">
       <div class="search-box">
-        <input type="search" id="searchInput" placeholder="Поиск по названию, исполнителю или тексту... (/)" autocomplete="off">
+        <input type="search" id="searchInput" placeholder="Поиск по названию, исполнителю, альбому или тексту... (/)" autocomplete="off">
       </div>
       <select id="sortSelect" class="sort-select" title="Сортировка">
         <option value="added">По добавлению</option>
@@ -988,6 +1083,11 @@
   </section>
 
   <main class="library-scroll">
+    <div id="groupHeaderBar" class="group-subbar" style="display:none;">
+      <button type="button" id="btnBackToGroupList">← Назад</button>
+      <div class="group-subbar-title" id="groupHeaderTitle"></div>
+      <span style="width:24px;"></span>
+    </div>
     <div id="trackList" class="track-list"></div>
   </main>
 </div>
@@ -1073,6 +1173,27 @@
     <button type="button" class="menu-item fs-shape-option" data-shape="full">
       <span>Карточка</span>
       <span class="shape-check"></span>
+    </button>
+    <div class="menu-sep"></div>
+    <div class="menu-section-title">
+      <span>Таймер сна</span>
+      <span id="sleepCountdownLabel" style="color:var(--accent);font-weight:600;"></span>
+    </div>
+    <button type="button" class="menu-item sleep-option" data-sleep="0">
+      <span>Выкл</span>
+      <span class="sleep-check"></span>
+    </button>
+    <button type="button" class="menu-item sleep-option" data-sleep="15">
+      <span>15 минут</span>
+      <span class="sleep-check"></span>
+    </button>
+    <button type="button" class="menu-item sleep-option" data-sleep="30">
+      <span>30 минут</span>
+      <span class="sleep-check"></span>
+    </button>
+    <button type="button" class="menu-item sleep-option" data-sleep="60">
+      <span>60 минут</span>
+      <span class="sleep-check"></span>
     </button>
   </div>
 
@@ -1196,6 +1317,10 @@
       <input type="text" id="editArtist">
     </div>
     <div class="field-group">
+      <label for="editAlbum">Альбом</label>
+      <input type="text" id="editAlbum" placeholder="Например: Сингл или название альбома">
+    </div>
+    <div class="field-group">
       <label for="editCoverFile">Обложка трека (изображение)</label>
       <button type="button" id="btnPickTrackCover">Выбрать обложку</button>
       <input type="file" id="editCoverFile" accept="image/*">
@@ -1241,6 +1366,7 @@
     <div class="field-group">
       <label for="themeSelect">Тема оформления</label>
       <select id="themeSelect">
+        <option value="auto">Авто (системная)</option>
         <option value="dark">Тёмная</option>
         <option value="light">Светлая</option>
       </select>
@@ -1278,6 +1404,10 @@
     <div class="field-group">
       <label for="fadeMsInput">Плавный старт / пауза (мс)</label>
       <input type="text" id="fadeMsInput" value="180">
+    </div>
+    <div class="field-group">
+      <label for="sleepFadeSecInput">Плавное затухание перед сном (сек)</label>
+      <input type="text" id="sleepFadeSecInput" value="10">
     </div>
     <div class="field-group">
       <label>Резервная копия метаданных</label>
@@ -1323,7 +1453,7 @@
     tracks: [],
     playlists: [],
     settings: {
-      theme: 'dark',
+      theme: 'auto',
       accentHue: 213,
       accentSat: 26,
       accentLight: 54,
@@ -1331,12 +1461,15 @@
       dim: 62,
       wallpaper: null,
       fadeMs: 180,
+      sleepFadeSec: 10,
       coverShape: 'vinyl',
       shuffle: false,
       repeatMode: 'none',
       playbackRate: 1
     },
     filter: 'all',
+    selectedAlbum: null,
+    selectedArtist: null,
     search: '',
     sort: 'added',
     currentTrackId: null,
@@ -1346,7 +1479,11 @@
     lyricsTrackId: null,
     countedCurrentTrack: false,
     currentObjectUrl: null,
-    ignorePopstateOnce: false
+    ignorePopstateOnce: false,
+    sleepEndAt: null,
+    sleepMinutes: 0,
+    sleepTimerId: null,
+    sleepFading: false
   };
 
   const audioEl = document.getElementById('audioEl');
@@ -1453,9 +1590,9 @@
     const rect = btn.getBoundingClientRect();
     menu.classList.add('open');
     btn.classList.add('menu-open');
-    const menuWidth = 224;
+    const menuWidth = 236;
     const left = Math.min(window.innerWidth - menuWidth - 12, Math.max(12, rect.right - menuWidth));
-    const top = Math.min(window.innerHeight - 240, rect.bottom + 8);
+    const top = Math.min(window.innerHeight - 360, Math.max(12, rect.bottom + 8));
     menu.style.left = `${left}px`;
     menu.style.top = `${top}px`;
   }
@@ -1464,6 +1601,13 @@
     const el = document.getElementById('kaomojiDisplay');
     if (!el) return;
     el.textContent = KAOMOJIS[Math.floor(Math.random() * KAOMOJIS.length)];
+  }
+
+  function resolveTheme(theme) {
+    if (theme === 'light' || theme === 'dark') return theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+      ? 'light'
+      : 'dark';
   }
 
   function hslToHex(h, s, l) {
@@ -1663,7 +1807,7 @@
   }
 
   function fadeVolume(targetVol, durationMs = 180, onDone) {
-    const ms = Math.max(0, Math.min(1200, Number(durationMs) || 0));
+    const ms = Math.max(0, Math.min(60000, Number(durationMs) || 0));
     if (gainNode && audioCtx) {
       const now = audioCtx.currentTime;
       gainNode.gain.cancelScheduledValues(now);
@@ -1686,6 +1830,77 @@
       else if (onDone) onDone();
     }
     requestAnimationFrame(step);
+  }
+
+  function setSleepTimer(minutes) {
+    if (state.sleepTimerId) {
+      clearInterval(state.sleepTimerId);
+      state.sleepTimerId = null;
+    }
+    state.sleepFading = false;
+
+    if (!minutes || minutes <= 0) {
+      state.sleepEndAt = null;
+      state.sleepMinutes = 0;
+      if (state.isPlaying) fadeVolume(1, 200);
+      updateSleepMenuUI();
+      showToast('Таймер сна выключен');
+      return;
+    }
+
+    state.sleepMinutes = minutes;
+    state.sleepEndAt = Date.now() + minutes * 60 * 1000;
+    updateSleepMenuUI();
+    showToast(`Таймер сна: ${minutes} мин`);
+
+    state.sleepTimerId = setInterval(() => {
+      if (!state.sleepEndAt) return;
+      const remainingMs = state.sleepEndAt - Date.now();
+      const fadeMs = Math.max(1000, (Number(state.settings.sleepFadeSec) || 10) * 1000);
+
+      if (remainingMs <= fadeMs && remainingMs > 0 && !state.sleepFading && state.isPlaying) {
+        state.sleepFading = true;
+        fadeVolume(0.01, remainingMs);
+      }
+
+      if (remainingMs <= 0) {
+        clearInterval(state.sleepTimerId);
+        state.sleepTimerId = null;
+        state.sleepEndAt = null;
+        state.sleepMinutes = 0;
+        state.sleepFading = false;
+        state.isPlaying = false;
+        audioEl.pause();
+        if (gainNode && audioCtx) gainNode.gain.value = 1;
+        else audioEl.volume = 1;
+        updatePlayerUI();
+        updateSleepMenuUI();
+        showToast('Таймер сна сработал');
+        return;
+      }
+
+      updateSleepMenuUI();
+    }, 500);
+  }
+
+  function updateSleepMenuUI() {
+    const labelEl = document.getElementById('sleepCountdownLabel');
+    if (labelEl) {
+      if (state.sleepEndAt) {
+        const secLeft = Math.max(0, Math.ceil((state.sleepEndAt - Date.now()) / 1000));
+        labelEl.textContent = formatTime(secLeft);
+      } else {
+        labelEl.textContent = '';
+      }
+    }
+
+    document.querySelectorAll('.sleep-option').forEach(btn => {
+      const mins = Number(btn.dataset.sleep) || 0;
+      const isSelected = state.sleepEndAt ? (state.sleepMinutes === mins) : (mins === 0);
+      const checkEl = btn.querySelector('.sleep-check');
+      btn.classList.toggle('active', isSelected);
+      if (checkEl) checkEl.textContent = isSelected ? '✓' : '';
+    });
   }
 
   function startPulseLoop() {
@@ -1712,7 +1927,8 @@
     s.accent = hex;
     const { r, g, b } = hexToRgb(hex);
 
-    document.documentElement.setAttribute('data-theme', s.theme);
+    const effectiveTheme = resolveTheme(s.theme);
+    document.documentElement.setAttribute('data-theme', effectiveTheme);
     document.documentElement.style.setProperty('--accent', hex);
     document.documentElement.style.setProperty('--accent-soft', `rgba(${r}, ${g}, ${b}, 0.2)`);
     document.documentElement.style.setProperty('--backdrop-dim', (s.dim / 100).toFixed(2));
@@ -1734,6 +1950,7 @@
     document.getElementById('dimSlider').value = s.dim;
     document.getElementById('dimValueLabel').textContent = `${s.dim}%`;
     document.getElementById('fadeMsInput').value = s.fadeMs;
+    document.getElementById('sleepFadeSecInput').value = s.sleepFadeSec;
 
     audioEl.playbackRate = Number(s.playbackRate) || 1;
     document.querySelectorAll('.speed-pill').forEach(btn => {
@@ -1742,6 +1959,7 @@
 
     applyCoverShape(s.coverShape);
     updateShuffleRepeatButtons();
+    updateSleepMenuUI();
     drawColorWheel();
   }
 
@@ -1766,23 +1984,7 @@
     fsCover.classList.toggle('paused', !state.isPlaying && state.settings.coverShape === 'vinyl');
   }
 
-  function getFilteredTracks() {
-    const q = state.search.trim().toLowerCase();
-    let list = state.tracks.filter(t => {
-      if (state.filter === 'fav' && !t.favorite) return false;
-      if (state.filter === 'lyrics' && !(t.lyrics && t.lyrics.trim())) return false;
-      if (state.filter.startsWith('pl:')) {
-        const plId = state.filter.slice(3);
-        if (!Array.isArray(t.playlists) || !t.playlists.includes(plId)) return false;
-      }
-      if (!q) return true;
-      return (
-        (t.title || '').toLowerCase().includes(q) ||
-        (t.artist || '').toLowerCase().includes(q) ||
-        (t.lyrics || '').toLowerCase().includes(q)
-      );
-    });
-
+  function sortTrackArray(list) {
     if (state.sort === 'title') {
       list.sort((a, b) => (a.title || '').localeCompare(b.title || '', ['ru', 'en', 'ja']));
     } else if (state.sort === 'artist') {
@@ -1797,12 +1999,41 @@
     return list;
   }
 
+  function getFilteredTracks() {
+    const q = state.search.trim().toLowerCase();
+    const list = state.tracks.filter(t => {
+      if (state.filter === 'fav' && !t.favorite) return false;
+      if (state.filter === 'lyrics' && !(t.lyrics && t.lyrics.trim())) return false;
+      if (state.filter === 'albums' && state.selectedAlbum !== null) {
+        if ((t.album || '').trim() !== state.selectedAlbum) return false;
+      }
+      if (state.filter === 'artists' && state.selectedArtist !== null) {
+        if ((t.artist || 'Неизвестный исполнитель').trim() !== state.selectedArtist) return false;
+      }
+      if (state.filter.startsWith('pl:')) {
+        const plId = state.filter.slice(3);
+        if (!Array.isArray(t.playlists) || !t.playlists.includes(plId)) return false;
+      }
+      if (!q) return true;
+      return (
+        (t.title || '').toLowerCase().includes(q) ||
+        (t.artist || '').toLowerCase().includes(q) ||
+        (t.album || '').toLowerCase().includes(q) ||
+        (t.lyrics || '').toLowerCase().includes(q)
+      );
+    });
+
+    return sortTrackArray(list);
+  }
+
   function renderChips() {
     const container = document.getElementById('filterChips');
     const baseChips = [
       { id: 'all', label: 'Все треки' },
       { id: 'fav', label: 'Избранное' },
-      { id: 'lyrics', label: 'С текстом' }
+      { id: 'lyrics', label: 'С текстом' },
+      { id: 'albums', label: 'Альбомы' },
+      { id: 'artists', label: 'Исполнители' }
     ];
     const plChips = state.playlists.map(pl => ({
       id: `pl:${pl.id}`,
@@ -1818,40 +2049,28 @@
     container.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', () => {
         state.filter = btn.dataset.filter;
+        state.selectedAlbum = null;
+        state.selectedArtist = null;
         renderChips();
         renderTrackList();
       });
     });
   }
 
-  function renderTrackList() {
-    const listEl = document.getElementById('trackList');
-    const statsEl = document.getElementById('libraryStats');
-    statsEl.textContent = `${state.tracks.length} треков`;
-
-    const tracks = getFilteredTracks();
-    if (!tracks.length) {
-      listEl.innerHTML = `
-        <div class="empty-state">
-          <p>Треков по текущему фильтру не найдено.</p>
-          <p style="margin-top:6px; font-size:0.84rem;">Нажмите «+ Добавить треки», чтобы загрузить аудиофайлы.</p>
-        </div>
-      `;
-      return;
-    }
-
-    listEl.innerHTML = tracks.map(t => {
+  function renderTrackItemsHtml(tracks) {
+    return tracks.map(t => {
       const isActive = t.id === state.currentTrackId;
       const thumbHtml = t.coverData
         ? `<img src="${t.coverData}" alt="">`
         : `<span>${escapeHtml((t.title || '♪').slice(0, 1).toUpperCase())}</span>`;
+      const albumPart = t.album && t.album.trim() ? ` • ${t.album.trim()}` : '';
       const playsText = t.playCount ? ` • ${t.playCount} просл.` : '';
       return `
         <div class="track-item ${isActive ? 'playing' : ''}" data-id="${escapeHtml(t.id)}">
           <div class="track-thumb">${thumbHtml}</div>
           <div class="track-meta">
             <div class="track-title">${escapeHtml(t.title || 'Без названия')}</div>
-            <div class="track-sub">${escapeHtml(t.artist || 'Неизвестный исполнитель')}${playsText}</div>
+            <div class="track-sub">${escapeHtml(t.artist || 'Неизвестный исполнитель')}${escapeHtml(albumPart)}${playsText}</div>
           </div>
           <div class="track-right">
             <span class="track-dur">${formatTime(t.duration)}</span>
@@ -1860,7 +2079,9 @@
         </div>
       `;
     }).join('');
+  }
 
+  function bindTrackItemHandlers(listEl) {
     listEl.querySelectorAll('.track-item').forEach(item => {
       item.addEventListener('click', (e) => {
         if (e.target.closest('.track-more-btn')) return;
@@ -1874,6 +2095,199 @@
         openTrackMenu(btn.dataset.menuId, btn);
       });
     });
+  }
+
+  function renderAlbumsView(listEl, groupHeaderBar) {
+    const q = state.search.trim().toLowerCase();
+
+    if (state.selectedAlbum !== null) {
+      groupHeaderBar.style.display = 'flex';
+      document.getElementById('groupHeaderTitle').textContent = state.selectedAlbum || 'Без альбома';
+      const tracks = getFilteredTracks();
+      listEl.className = 'track-list';
+      if (!tracks.length) {
+        listEl.innerHTML = `<div class="empty-state"><p>В этом альбоме нет треков.</p></div>`;
+        return;
+      }
+      listEl.innerHTML = renderTrackItemsHtml(tracks);
+      bindTrackItemHandlers(listEl);
+      return;
+    }
+
+    groupHeaderBar.style.display = 'none';
+    const albumMap = new Map();
+    for (const t of state.tracks) {
+      const albumName = (t.album || '').trim();
+      const artistName = (t.artist || 'Неизвестный исполнитель').trim();
+      if (q && !albumName.toLowerCase().includes(q) && !artistName.toLowerCase().includes(q) && !(t.title || '').toLowerCase().includes(q)) {
+        continue;
+      }
+      if (!albumMap.has(albumName)) {
+        albumMap.set(albumName, {
+          name: albumName,
+          displayTitle: albumName || 'Без альбома',
+          artists: new Set(),
+          coverData: null,
+          count: 0
+        });
+      }
+      const entry = albumMap.get(albumName);
+      entry.count++;
+      entry.artists.add(artistName);
+      if (!entry.coverData && t.coverData) entry.coverData = t.coverData;
+    }
+
+    const albums = Array.from(albumMap.values()).sort((a, b) => {
+      if (!a.name && b.name) return 1;
+      if (a.name && !b.name) return -1;
+      return a.displayTitle.localeCompare(b.displayTitle, ['ru', 'en', 'ja']);
+    });
+
+    if (!albums.length) {
+      listEl.className = 'track-list';
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <p>Альбомов пока не найдено.</p>
+          <p style="margin-top:6px; font-size:0.84rem;">Укажите название альбома в окне редактирования трека.</p>
+        </div>
+      `;
+      return;
+    }
+
+    listEl.className = 'group-grid';
+    listEl.innerHTML = albums.map(al => {
+      const coverHtml = al.coverData
+        ? `<img src="${al.coverData}" alt="">`
+        : `<span>${escapeHtml(al.displayTitle.slice(0, 1).toUpperCase())}</span>`;
+      const artistSub = al.artists.size === 1 ? Array.from(al.artists)[0] : `Исполнителей: ${al.artists.size}`;
+      return `
+        <div class="group-card" data-album="${escapeHtml(al.name)}">
+          <div class="group-cover">${coverHtml}</div>
+          <div>
+            <div class="group-name">${escapeHtml(al.displayTitle)}</div>
+            <div class="group-meta">${escapeHtml(artistSub)} • ${al.count} тр.</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.group-card').forEach(card => {
+      card.addEventListener('click', () => {
+        state.selectedAlbum = card.dataset.album;
+        renderTrackList();
+      });
+    });
+  }
+
+  function renderArtistsView(listEl, groupHeaderBar) {
+    const q = state.search.trim().toLowerCase();
+
+    if (state.selectedArtist !== null) {
+      groupHeaderBar.style.display = 'flex';
+      document.getElementById('groupHeaderTitle').textContent = state.selectedArtist;
+      const tracks = getFilteredTracks();
+      listEl.className = 'track-list';
+      if (!tracks.length) {
+        listEl.innerHTML = `<div class="empty-state"><p>У этого исполнителя нет треков.</p></div>`;
+        return;
+      }
+      listEl.innerHTML = renderTrackItemsHtml(tracks);
+      bindTrackItemHandlers(listEl);
+      return;
+    }
+
+    groupHeaderBar.style.display = 'none';
+    const artistMap = new Map();
+    for (const t of state.tracks) {
+      const artistName = (t.artist || 'Неизвестный исполнитель').trim();
+      if (q && !artistName.toLowerCase().includes(q) && !(t.title || '').toLowerCase().includes(q) && !(t.album || '').toLowerCase().includes(q)) {
+        continue;
+      }
+      if (!artistMap.has(artistName)) {
+        artistMap.set(artistName, {
+          name: artistName,
+          albums: new Set(),
+          coverData: null,
+          count: 0
+        });
+      }
+      const entry = artistMap.get(artistName);
+      entry.count++;
+      if ((t.album || '').trim()) entry.albums.add(t.album.trim());
+      if (!entry.coverData && t.coverData) entry.coverData = t.coverData;
+    }
+
+    const artists = Array.from(artistMap.values()).sort((a, b) =>
+      a.name.localeCompare(b.name, ['ru', 'en', 'ja'])
+    );
+
+    if (!artists.length) {
+      listEl.className = 'track-list';
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <p>Исполнителей пока не найдено.</p>
+          <p style="margin-top:6px; font-size:0.84rem;">Добавьте треки в библиотеку.</p>
+        </div>
+      `;
+      return;
+    }
+
+    listEl.className = 'group-grid';
+    listEl.innerHTML = artists.map(ar => {
+      const coverHtml = ar.coverData
+        ? `<img src="${ar.coverData}" alt="">`
+        : `<span>${escapeHtml(ar.name.slice(0, 1).toUpperCase())}</span>`;
+      const albumPart = ar.albums.size ? ` • ${ar.albums.size} альб.` : '';
+      return `
+        <div class="group-card" data-artist="${escapeHtml(ar.name)}">
+          <div class="group-cover artist-round">${coverHtml}</div>
+          <div>
+            <div class="group-name">${escapeHtml(ar.name)}</div>
+            <div class="group-meta">${ar.count} тр.${albumPart}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.group-card').forEach(card => {
+      card.addEventListener('click', () => {
+        state.selectedArtist = card.dataset.artist;
+        renderTrackList();
+      });
+    });
+  }
+
+  function renderTrackList() {
+    const listEl = document.getElementById('trackList');
+    const statsEl = document.getElementById('libraryStats');
+    const groupHeaderBar = document.getElementById('groupHeaderBar');
+    statsEl.textContent = `${state.tracks.length} треков`;
+
+    if (state.filter === 'albums') {
+      renderAlbumsView(listEl, groupHeaderBar);
+      return;
+    }
+
+    if (state.filter === 'artists') {
+      renderArtistsView(listEl, groupHeaderBar);
+      return;
+    }
+
+    groupHeaderBar.style.display = 'none';
+    listEl.className = 'track-list';
+    const tracks = getFilteredTracks();
+    if (!tracks.length) {
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <p>Треков по текущему фильтру не найдено.</p>
+          <p style="margin-top:6px; font-size:0.84rem;">Нажмите «+ Добавить треки», чтобы загрузить аудиофайлы.</p>
+        </div>
+      `;
+      return;
+    }
+
+    listEl.innerHTML = renderTrackItemsHtml(tracks);
+    bindTrackItemHandlers(listEl);
   }
 
   function updatePlayerUI() {
@@ -1910,7 +2324,9 @@
     miniTitle.textContent = track.title || 'Без названия';
     miniArtist.textContent = track.artist || 'Неизвестный исполнитель';
     fsTitle.textContent = track.title || 'Без названия';
-    fsArtist.textContent = track.artist || 'Неизвестный исполнитель';
+    fsArtist.textContent = track.album && track.album.trim()
+      ? `${track.artist || 'Неизвестный исполнитель'} — ${track.album.trim()}`
+      : (track.artist || 'Неизвестный исполнитель');
 
     if (track.coverData) {
       miniCover.innerHTML = `<img src="${track.coverData}" alt="">`;
@@ -2044,6 +2460,7 @@
         id,
         title: meta.title,
         artist: meta.artist,
+        album: '',
         fileName: file.name,
         fileSize: file.size,
         duration: 0,
@@ -2107,7 +2524,7 @@
 
     const rect = anchorEl.getBoundingClientRect();
     menu.classList.add('open');
-    const left = Math.min(window.innerWidth - 236, Math.max(12, rect.right - 220));
+    const left = Math.min(window.innerWidth - 248, Math.max(12, rect.right - 232));
     const top = Math.min(window.innerHeight - 280, Math.max(12, rect.bottom + 4));
     menu.style.left = `${left}px`;
     menu.style.top = `${top}px`;
@@ -2135,6 +2552,7 @@
     state.editingTrackId = track.id;
     document.getElementById('editTitle').value = track.title || '';
     document.getElementById('editArtist').value = track.artist || '';
+    document.getElementById('editAlbum').value = track.album || '';
     document.getElementById('editLyrics').value = track.lyrics || '';
     openModalView('editModal', 'modal-edit');
   }
@@ -2142,7 +2560,7 @@
   function exportMetadataJson() {
     const payload = {
       app: 'Sumire',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       playlists: state.playlists,
       tracks: state.tracks.map(t => ({
@@ -2151,6 +2569,7 @@
         fileSize: t.fileSize || 0,
         title: t.title || '',
         artist: t.artist || '',
+        album: t.album || '',
         lyrics: t.lyrics || '',
         favorite: Boolean(t.favorite),
         playlists: Array.isArray(t.playlists) ? t.playlists : [],
@@ -2197,6 +2616,7 @@
         if (target) {
           if (item.title) target.title = item.title;
           if (item.artist) target.artist = item.artist;
+          if (typeof item.album === 'string') target.album = item.album;
           if (typeof item.lyrics === 'string' && item.lyrics.trim()) target.lyrics = item.lyrics;
           if (typeof item.favorite === 'boolean') target.favorite = item.favorite;
           if (Array.isArray(item.playlists)) target.playlists = item.playlists;
@@ -2232,7 +2652,22 @@
       }
     });
 
+    if (window.matchMedia) {
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+      const onSystemThemeChange = () => {
+        if (state.settings.theme === 'auto') applySettings();
+      };
+      if (mediaQuery.addEventListener) mediaQuery.addEventListener('change', onSystemThemeChange);
+      else if (mediaQuery.addListener) mediaQuery.addListener(onSystemThemeChange);
+    }
+
     document.getElementById('kaomojiDisplay').addEventListener('click', setRandomKaomoji);
+
+    document.getElementById('btnBackToGroupList').addEventListener('click', () => {
+      state.selectedAlbum = null;
+      state.selectedArtist = null;
+      renderTrackList();
+    });
 
     document.getElementById('btnAddFiles').addEventListener('click', () => {
       document.getElementById('audioFileInput').click();
@@ -2309,6 +2744,13 @@
         applyCoverShape(btn.dataset.shape);
         closeFsOverflowMenu();
         await idbSetMeta('settings', state.settings);
+      });
+    });
+
+    document.querySelectorAll('.sleep-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setSleepTimer(Number(btn.dataset.sleep) || 0);
+        closeFsOverflowMenu();
       });
     });
 
@@ -2509,6 +2951,7 @@
       if (!track) return;
       track.title = document.getElementById('editTitle').value.trim() || 'Без названия';
       track.artist = document.getElementById('editArtist').value.trim() || 'Неизвестный исполнитель';
+      track.album = document.getElementById('editAlbum').value.trim();
       track.lyrics = document.getElementById('editLyrics').value;
       await idbPut('tracks', track);
       closeModalView(document.getElementById('editModal'));
@@ -2584,6 +3027,13 @@
     document.getElementById('fadeMsInput').addEventListener('change', async (e) => {
       const val = Math.max(0, Math.min(1200, Number(e.target.value) || 0));
       state.settings.fadeMs = val;
+      e.target.value = String(val);
+      await idbSetMeta('settings', state.settings);
+    });
+
+    document.getElementById('sleepFadeSecInput').addEventListener('change', async (e) => {
+      const val = Math.max(1, Math.min(60, Number(e.target.value) || 10));
+      state.settings.sleepFadeSec = val;
       e.target.value = String(val);
       await idbSetMeta('settings', state.settings);
     });
