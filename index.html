@@ -117,7 +117,6 @@
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 12px;
-    flex-wrap: wrap;
   }
 
   .brand {
@@ -142,8 +141,6 @@
     align-items: center;
     gap: 10px;
     margin-left: auto;
-    flex-wrap: wrap;
-    justify-content: flex-end;
   }
 
   .kaomoji-chip {
@@ -167,7 +164,61 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
+  }
+
+  .topbar-actions .icon-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--text-main);
+  }
+
+  @media (max-width: 640px) {
+    header.topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "brand kaomoji"
+        "actions actions";
+      align-items: center;
+      gap: 10px 8px;
+    }
+
+    .brand {
+      grid-area: brand;
+    }
+
+    .topbar-right {
+      display: contents;
+    }
+
+    .kaomoji-chip {
+      grid-area: kaomoji;
+      justify-self: end;
+    }
+
+    .topbar-actions {
+      grid-area: actions;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .topbar-actions #btnAddFiles,
+    .topbar-actions #btnNewPlaylist {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 9px 10px;
+      white-space: nowrap;
+    }
+
+    .topbar-actions #btnQuickShuffle,
+    .topbar-actions #btnSettings {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
   }
 
   button, .btn {
@@ -1054,6 +1105,15 @@
       <div class="topbar-actions">
         <button type="button" class="primary" id="btnAddFiles">+ Добавить треки</button>
         <button type="button" id="btnNewPlaylist">+ Плейлист</button>
+        <button type="button" class="icon-btn" id="btnQuickShuffle" title="Перемешать" aria-label="Перемешать">
+          <svg class="ui-icon" viewBox="0 0 24 24">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+        </button>
         <button type="button" class="icon-btn" id="btnSettings" title="Настройки" aria-label="Настройки">
           <svg class="ui-icon" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="3"></circle>
@@ -2429,9 +2489,13 @@
 
   function updateShuffleRepeatButtons() {
     const shBtn = document.getElementById('fsShuffle');
+    const quickShBtn = document.getElementById('btnQuickShuffle');
     const repBtn = document.getElementById('fsRepeat');
     const repIcon = document.getElementById('fsRepeatIcon');
-    shBtn.classList.toggle('active', Boolean(state.settings.shuffle));
+    const isSh = Boolean(state.settings.shuffle);
+
+    shBtn.classList.toggle('active', isSh);
+    if (quickShBtn) quickShBtn.classList.toggle('active', isSh);
 
     const mode = state.settings.repeatMode;
     repBtn.classList.toggle('active', mode !== 'none');
@@ -2681,6 +2745,20 @@
       document.getElementById('playlistNameInput').value = '';
       openModalView('playlistModal', 'modal-playlist');
       setTimeout(() => document.getElementById('playlistNameInput').focus(), 40);
+    });
+
+    document.getElementById('btnQuickShuffle').addEventListener('click', async () => {
+      state.settings.shuffle = !state.settings.shuffle;
+      updateShuffleRepeatButtons();
+      await idbSetMeta('settings', state.settings);
+      showToast(state.settings.shuffle ? 'Перемешивание включено' : 'Перемешивание выключено');
+      if (state.settings.shuffle) {
+        const pool = getFilteredTracks();
+        if (pool.length) {
+          const idx = Math.floor(Math.random() * pool.length);
+          playTrackById(pool[idx].id);
+        }
+      }
     });
 
     document.getElementById('createPlaylistBtn').addEventListener('click', async () => {
