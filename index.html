@@ -12,8 +12,8 @@
 <style>
   :root {
     --bg-main: #0c0d12;
-    --bg-surface: rgba(22, 24, 34, 0.78);
-    --bg-surface-strong: rgba(28, 30, 44, 0.94);
+    --bg-surface: rgba(22, 24, 34, 0.92);
+    --bg-surface-strong: rgba(28, 30, 44, 0.96);
     --bg-hover: rgba(255, 255, 255, 0.06);
     --text-main: #f3f4f8;
     --text-muted: #989cb0;
@@ -28,8 +28,8 @@
 
   [data-theme="light"] {
     --bg-main: #f5f5f9;
-    --bg-surface: rgba(255, 255, 255, 0.82);
-    --bg-surface-strong: rgba(255, 255, 255, 0.96);
+    --bg-surface: rgba(255, 255, 255, 0.92);
+    --bg-surface-strong: rgba(255, 255, 255, 0.97);
     --bg-hover: rgba(15, 18, 32, 0.05);
     --text-main: #151722;
     --text-muted: #5d6278;
@@ -54,7 +54,7 @@
     color: var(--text-main);
     overflow: hidden;
     overflow-x: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.22s ease, color 0.22s ease;
   }
 
   svg.ui-icon {
@@ -81,10 +81,11 @@
     inset: -24px;
     background-size: cover;
     background-position: center;
-    filter: blur(22px) saturate(1.15);
-    transform: scale(1.06);
+    filter: blur(20px) saturate(1.12);
+    transform: translateZ(0) scale(1.05);
+    will-change: transform, opacity;
     opacity: 0;
-    transition: opacity 0.4s ease, background-image 0.4s ease;
+    transition: opacity 0.35s ease, background-image 0.35s ease;
   }
 
   .bg-wallpaper.active {
@@ -96,7 +97,7 @@
     inset: 0;
     background: var(--bg-main);
     opacity: var(--backdrop-dim);
-    transition: opacity 0.2s ease, background-color 0.25s ease;
+    transition: opacity 0.2s ease, background-color 0.22s ease;
   }
 
   .app-shell {
@@ -208,8 +209,11 @@
     .topbar-actions #btnNewPlaylist {
       flex: 1 1 0;
       min-width: 0;
-      padding: 9px 10px;
+      padding: 9px 8px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 0.82rem;
     }
 
     .topbar-actions #btnQuickShuffle,
@@ -235,8 +239,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    backdrop-filter: blur(14px);
-    transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
   }
 
   button:hover, .btn:hover {
@@ -296,7 +299,6 @@
     font-family: inherit;
     font-size: 0.9rem;
     outline: none;
-    backdrop-filter: blur(14px);
   }
 
   .search-box input:focus {
@@ -324,6 +326,7 @@
     overflow-x: auto;
     padding-bottom: 4px;
     scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
   }
 
   .chip {
@@ -335,7 +338,7 @@
     border: 1px solid var(--border);
     color: var(--text-muted);
     cursor: pointer;
-    transition: all 0.16s ease;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
   }
 
   .chip.active {
@@ -349,6 +352,8 @@
     flex: 1;
     overflow-y: auto;
     padding-right: 4px;
+    -webkit-overflow-scrolling: touch;
+    transform: translateZ(0);
   }
 
   .group-subbar {
@@ -361,7 +366,6 @@
     border-radius: 14px;
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    backdrop-filter: blur(12px);
   }
 
   .group-subbar-title {
@@ -388,17 +392,14 @@
     display: flex;
     flex-direction: column;
     gap: 9px;
-    backdrop-filter: blur(12px);
-    transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    content-visibility: auto;
+    contain-intrinsic-size: 210px;
+    transition: background 0.14s ease, border-color 0.14s ease;
   }
 
   .group-card:hover {
     background: var(--bg-hover);
     border-color: var(--accent);
-  }
-
-  .group-card:active {
-    transform: scale(0.98);
   }
 
   .group-cover {
@@ -423,6 +424,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
 
   .group-name {
@@ -456,10 +458,11 @@
     border-radius: var(--radius);
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    backdrop-filter: blur(12px);
     cursor: pointer;
-    transition: background 0.16s ease, border-color 0.16s ease;
     position: relative;
+    content-visibility: auto;
+    contain-intrinsic-size: 68px;
+    transition: background 0.14s ease, border-color 0.14s ease;
   }
 
   .track-item:hover {
@@ -490,6 +493,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
 
   .track-meta {
@@ -548,7 +552,7 @@
     border-radius: 16px;
     padding: 6px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(16px);
     display: none;
   }
 
@@ -565,7 +569,6 @@
     padding: 8px 11px;
     font-size: 0.85rem;
     text-align: left;
-    backdrop-filter: none;
   }
 
   .menu-item:hover {
@@ -621,14 +624,14 @@
     position: fixed;
     left: 50%;
     bottom: 12px;
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateZ(0);
     width: min(1080px, calc(100% - 24px));
     z-index: 30;
     background: var(--bg-surface-strong);
     border: 1px solid var(--border);
     border-radius: 18px;
     padding: 10px 14px;
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(16px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   }
 
@@ -645,7 +648,7 @@
     height: 100%;
     width: 0%;
     background: var(--accent);
-    transition: width 0.12s linear;
+    will-change: width;
   }
 
   .mini-row {
@@ -700,10 +703,21 @@
     padding: 16px 18px 26px;
     overflow-y: auto;
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    will-change: transform, opacity;
   }
 
   .fullscreen-player.open {
     display: flex;
+  }
+
+  .fullscreen-player.dragging {
+    transition: none;
+  }
+
+  .fullscreen-player.settling {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
   }
 
   .fs-bg {
@@ -712,8 +726,9 @@
     z-index: -1;
     background-size: cover;
     background-position: center;
-    filter: blur(42px) saturate(1.2);
+    filter: blur(36px) saturate(1.15);
     opacity: 0.35;
+    transform: translateZ(0);
   }
 
   .fs-header {
@@ -734,7 +749,6 @@
     background: var(--bg-surface);
     border: 1px solid var(--border);
     color: var(--text-main);
-    backdrop-filter: blur(14px);
     flex-shrink: 0;
   }
 
@@ -761,7 +775,7 @@
     padding: 12px;
     border-radius: 32px;
     box-shadow: 0 0 calc(16px + var(--pulse) * 34px) rgba(108, 135, 168, calc(0.18 + var(--pulse) * 0.45));
-    transition: box-shadow 0.08s linear;
+    will-change: box-shadow;
   }
 
   .cover-art {
@@ -776,7 +790,8 @@
     color: var(--text-main);
     overflow: hidden;
     position: relative;
-    transition: border-radius 0.35s ease, width 0.35s ease, height 0.35s ease, opacity 0.28s ease, transform 0.28s ease;
+    will-change: transform, opacity;
+    transition: border-radius 0.3s ease, width 0.3s ease, height 0.3s ease, opacity 0.25s ease, transform 0.25s ease;
   }
 
   .cover-art.switching {
@@ -790,12 +805,12 @@
 
   .cover-art.shape-vinyl.spinning img,
   .cover-art.shape-vinyl.spinning .vinyl-placeholder {
-    animation: spinVinyl 16s linear infinite;
+    animation: spinVinyl 18s linear infinite;
   }
 
   .cover-art.shape-vinyl.paused img,
   .cover-art.shape-vinyl.paused .vinyl-placeholder {
-    animation: spinVinyl 16s linear infinite;
+    animation: spinVinyl 18s linear infinite;
     animation-play-state: paused;
   }
 
@@ -833,7 +848,7 @@
     width: calc(8% + var(--pulse) * 92%);
     background: var(--accent);
     border-radius: 999px;
-    transition: width 0.08s linear;
+    will-change: width;
   }
 
   .fs-title-block {
@@ -1073,7 +1088,7 @@
     font-size: 0.84rem;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.2s ease;
   }
 
   .toast.show {
@@ -1103,7 +1118,7 @@
 
     <div class="topbar-right">
       <div class="topbar-actions">
-        <button type="button" class="primary" id="btnAddFiles">Добавить треки</button>
+        <button type="button" class="primary" id="btnAddFiles">Добавить трек</button>
         <button type="button" id="btnNewPlaylist">+ Плейлист</button>
         <button type="button" class="icon-btn" id="btnQuickShuffle" title="Перемешать" aria-label="Перемешать">
           <svg class="ui-icon" viewBox="0 0 24 24">
@@ -1580,6 +1595,42 @@
       .replace(/"/g, '&quot;');
   }
 
+  function compressImageFile(file, maxSide, quality = 0.82) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (_) {
+            resolve(reader.result);
+          }
+        };
+        img.onerror = () => resolve(reader.result);
+        img.src = reader.result;
+      };
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+    });
+  }
+
   function pushNavState(viewName) {
     try {
       history.pushState({ sumireView: viewName }, '', window.location.href);
@@ -1604,6 +1655,9 @@
   function openFullscreenView() {
     const fs = document.getElementById('fullscreenPlayer');
     if (!fs.classList.contains('open')) {
+      fs.style.transform = '';
+      fs.style.opacity = '';
+      fs.classList.remove('dragging', 'settling');
       fs.classList.add('open');
       pushNavState('fullscreen');
     }
@@ -1613,7 +1667,9 @@
     closeFsOverflowMenu();
     const fs = document.getElementById('fullscreenPlayer');
     if (!fs.classList.contains('open')) return;
-    fs.classList.remove('open');
+    fs.style.transform = '';
+    fs.style.opacity = '';
+    fs.classList.remove('dragging', 'settling', 'open');
     if (!fromPopstate) popNavIfNeeded();
   }
 
@@ -2086,6 +2142,19 @@
     return sortTrackArray(list);
   }
 
+  function highlightPlayingTrack(prevId, nextId) {
+    const listEl = document.getElementById('trackList');
+    if (!listEl) return;
+    if (prevId) {
+      const prevEl = listEl.querySelector(`.track-item[data-id="${CSS.escape(prevId)}"]`);
+      if (prevEl) prevEl.classList.remove('playing');
+    }
+    if (nextId) {
+      const nextEl = listEl.querySelector(`.track-item[data-id="${CSS.escape(nextId)}"]`);
+      if (nextEl) nextEl.classList.add('playing');
+    }
+  }
+
   function renderChips() {
     const container = document.getElementById('filterChips');
     const baseChips = [
@@ -2121,7 +2190,7 @@
     return tracks.map(t => {
       const isActive = t.id === state.currentTrackId;
       const thumbHtml = t.coverData
-        ? `<img src="${t.coverData}" alt="">`
+        ? `<img src="${t.coverData}" alt="" loading="lazy" decoding="async">`
         : `<span>${escapeHtml((t.title || '♪').slice(0, 1).toUpperCase())}</span>`;
       const albumPart = t.album && t.album.trim() ? ` • ${t.album.trim()}` : '';
       const playsText = t.playCount ? ` • ${t.playCount} просл.` : '';
@@ -2217,7 +2286,7 @@
     listEl.className = 'group-grid';
     listEl.innerHTML = albums.map(al => {
       const coverHtml = al.coverData
-        ? `<img src="${al.coverData}" alt="">`
+        ? `<img src="${al.coverData}" alt="" loading="lazy" decoding="async">`
         : `<span>${escapeHtml(al.displayTitle.slice(0, 1).toUpperCase())}</span>`;
       const artistSub = al.artists.size === 1 ? Array.from(al.artists)[0] : `Исполнителей: ${al.artists.size}`;
       return `
@@ -2295,7 +2364,7 @@
     listEl.className = 'group-grid';
     listEl.innerHTML = artists.map(ar => {
       const coverHtml = ar.coverData
-        ? `<img src="${ar.coverData}" alt="">`
+        ? `<img src="${ar.coverData}" alt="" loading="lazy" decoding="async">`
         : `<span>${escapeHtml(ar.name.slice(0, 1).toUpperCase())}</span>`;
       const albumPart = ar.albums.size ? ` • ${ar.albums.size} альб.` : '';
       return `
@@ -2340,7 +2409,7 @@
       listEl.innerHTML = `
         <div class="empty-state">
           <p>Треков по текущему фильтру не найдено.</p>
-          <p style="margin-top:6px; font-size:0.84rem;">Нажмите «+ Добавить треки», чтобы загрузить аудиофайлы.</p>
+          <p style="margin-top:6px; font-size:0.84rem;">Нажмите «Добавить трек», чтобы загрузить аудиофайлы.</p>
         </div>
       `;
       return;
@@ -2411,9 +2480,10 @@
     if (animateCover) {
       const fsCover = document.getElementById('fsCover');
       fsCover.classList.add('switching');
-      setTimeout(() => fsCover.classList.remove('switching'), 260);
+      setTimeout(() => fsCover.classList.remove('switching'), 240);
     }
 
+    const prevId = state.currentTrackId;
     state.currentTrackId = track.id;
     state.countedCurrentTrack = false;
 
@@ -2441,7 +2511,7 @@
     }
 
     updatePlayerUI();
-    renderTrackList();
+    highlightPlayingTrack(prevId, track.id);
   }
 
   function togglePlayPause() {
@@ -2806,6 +2876,83 @@
     document.getElementById('openFullscreen').addEventListener('click', openFullscreenView);
     document.getElementById('closeFullscreen').addEventListener('click', () => closeFullscreenView(false));
 
+    const fsEl = document.getElementById('fullscreenPlayer');
+    let fsSwipeStartY = 0;
+    let fsSwipeStartX = 0;
+    let fsSwipeTracking = false;
+    let fsSwipeLocked = false;
+
+    fsEl.addEventListener('touchstart', (e) => {
+      if (!isFullscreenOpen() || e.touches.length !== 1) return;
+      if (e.target.closest('#fsOverflowMenu, input[type="range"], button')) return;
+      const touch = e.touches[0];
+      const inTopZone = Boolean(e.target.closest('.fs-header')) || (fsEl.scrollTop <= 2 && touch.clientY < window.innerHeight * 0.45);
+      if (!inTopZone) return;
+
+      fsSwipeStartY = touch.clientY;
+      fsSwipeStartX = touch.clientX;
+      fsSwipeTracking = true;
+      fsSwipeLocked = false;
+      fsEl.classList.remove('settling');
+    }, { passive: true });
+
+    fsEl.addEventListener('touchmove', (e) => {
+      if (!fsSwipeTracking || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      const dy = touch.clientY - fsSwipeStartY;
+      const dx = touch.clientX - fsSwipeStartX;
+
+      if (!fsSwipeLocked) {
+        if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return;
+        if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.25 && fsEl.scrollTop <= 2) {
+          fsSwipeLocked = true;
+          fsEl.classList.add('dragging');
+        } else {
+          fsSwipeTracking = false;
+          return;
+        }
+      }
+
+      if (dy > 0) {
+        e.preventDefault();
+        const clamped = Math.min(dy, window.innerHeight * 0.75);
+        const opacity = Math.max(0.45, 1 - clamped / (window.innerHeight * 1.1));
+        fsEl.style.transform = `translate3d(0, ${clamped}px, 0)`;
+        fsEl.style.opacity = String(opacity);
+      }
+    }, { passive: false });
+
+    const finishFsSwipe = (e) => {
+      if (!fsSwipeTracking) return;
+      fsSwipeTracking = false;
+      if (!fsSwipeLocked) return;
+      fsSwipeLocked = false;
+
+      const touch = e.changedTouches && e.changedTouches[0];
+      const dy = touch ? touch.clientY - fsSwipeStartY : 0;
+
+      fsEl.classList.remove('dragging');
+      fsEl.classList.add('settling');
+
+      if (dy > 110) {
+        fsEl.style.transform = 'translate3d(0, 100%, 0)';
+        fsEl.style.opacity = '0';
+        setTimeout(() => {
+          fsEl.classList.remove('settling');
+          fsEl.style.transform = '';
+          fsEl.style.opacity = '';
+          closeFullscreenView(false);
+        }, 180);
+      } else {
+        fsEl.style.transform = '';
+        fsEl.style.opacity = '';
+        setTimeout(() => fsEl.classList.remove('settling'), 220);
+      }
+    };
+
+    fsEl.addEventListener('touchend', finishFsSwipe, { passive: true });
+    fsEl.addEventListener('touchcancel', finishFsSwipe, { passive: true });
+
     document.getElementById('fsMoreBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       toggleFsOverflowMenu();
@@ -3008,19 +3155,15 @@
       document.getElementById('editCoverFile').click();
     });
 
-    document.getElementById('editCoverFile').addEventListener('change', (e) => {
+    document.getElementById('editCoverFile').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       const track = state.tracks.find(t => t.id === state.editingTrackId);
       if (!file || !track) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        track.coverData = reader.result;
-        await idbPut('tracks', track);
-        updatePlayerUI();
-        renderTrackList();
-        showToast('Обложка обновлена');
-      };
-      reader.readAsDataURL(file);
+      track.coverData = await compressImageFile(file, 512, 0.82);
+      await idbPut('tracks', track);
+      updatePlayerUI();
+      renderTrackList();
+      showToast('Обложка обновлена');
       e.target.value = '';
     });
 
@@ -3081,17 +3224,13 @@
       document.getElementById('wallpaperFileInput').click();
     });
 
-    document.getElementById('wallpaperFileInput').addEventListener('change', (e) => {
+    document.getElementById('wallpaperFileInput').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        state.settings.wallpaper = reader.result;
-        applySettings();
-        await idbSetMeta('settings', state.settings);
-        showToast('Фон обновлён');
-      };
-      reader.readAsDataURL(file);
+      state.settings.wallpaper = await compressImageFile(file, 1280, 0.8);
+      applySettings();
+      await idbSetMeta('settings', state.settings);
+      showToast('Фон обновлён');
       e.target.value = '';
     });
 
